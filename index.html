@@ -2,47 +2,453 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Новинки Центральной городской библиотеки</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Подключение шрифтов Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Книжные новинки | Центральная городская библиотека</title>
+
+<style>
+:root {
+  --wine: #762f43;
+  --green: #304c40;
+  --cream: #f7f3eb;
+  --gold: #c5a46d;
+  --text: #302e2a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, #304c40, #172f28);
+  color: white;
+  padding: 75px 20px;
+  text-align: center;
+}
+
+header .label {
+  color: #e2c998;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+header h1 {
+  font-size: clamp(32px, 6vw, 58px);
+  margin: 15px 0;
+}
+
+header p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 18px;
+}
+
+nav {
+  background: var(--wine);
+  padding: 14px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-size: 14px;
+}
+
+nav a:hover { color: #e2c998; }
+
+.intro {
+  text-align: center;
+  max-width: 850px;
+  margin: 55px auto;
+  padding: 0 20px;
+}
+
+.intro h2 {
+  color: var(--green);
+  font-size: 30px;
+}
+
+.search {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.search input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid #d5c9b8;
+  border-radius: 30px;
+  font-size: 16px;
+  background: white;
+}
+
+.categories {
+  max-width: 1100px;
+  margin: auto;
+  padding: 10px 20px 60px;
+}
+
+.category {
+  margin-bottom: 65px;
+  scroll-margin-top: 75px;
+}
+
+.category h2 {
+  color: var(--wine);
+  font-size: 29px;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 12px;
+}
+
+.description {
+  color: #655e55;
+  font-size: 16px;
+  margin: 15px 0 25px;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.book {
+  background: white;
+  border-radius: 12px;
+  padding: 23px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.06);
+  border-top: 4px solid var(--green);
+  transition: .25s;
+}
+
+.book:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0,0,0,.12);
+}
+
+.book h3 {
+  color: var(--green);
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 8px 0;
+}
+
+.book .author {
+  color: #746b61;
+  font-style: italic;
+}
+
+.book .year {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.age {
+  display: inline-block;
+  background: #f3e8d8;
+  color: var(--wine);
+  border-radius: 15px;
+  padding: 3px 12px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 30px;
+  color: var(--wine);
+  display: none;
+}
+
+footer {
+  background: #20372e;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+footer strong { color: #e2c998; }
+
+@media(max-width:600px) {
+  nav { position: static; }
+  nav a { display: inline-block; margin: 5px; }
+  header { padding: 50px 15px; }
+  .category h2 { font-size: 24px; }
+}
+</style>
 </head>
+
 <body>
 
-    <header class="main-header">
-        <div class="container">
-            <h1>Центральная городская библиотека</h1>
-            <p class="subtitle">Виртуальная выставка книжных новинок</p>
-            <p class="date">Актуально на декабрь 2026</p>
-        </div>
-    </header>
+<header>
+  <div class="label">Центральная городская библиотека</div>
+  <h1>Мир новых книг</h1>
+  <p>Откройте для себя интересные истории, удивительные открытия и новые знания. Приглашаем на виртуальную книжную выставку!</p>
+</header>
 
-    <nav class="sticky-nav">
-        <div class="container">
-            <button id="theme-toggle" title="Переключить тему">🌙</button>
-            <ul id="category-list">
-                <!-- Сюда JavaScript добавит категории -->
-            </ul>
-        </div>
-    </nav>
+<nav>
+  <a href="#detective">Детективы</a>
+  <a href="#classic">Классика</a>
+  <a href="#poetry">Поэзия</a>
+  <a href="#travel">Путешествия</a>
+  <a href="#psychology">Психология</a>
+  <a href="#all">Все книги</a>
+</nav>
 
-    <main class="container">
-        <div id="exhibition-content">
-            <!-- Сюда JavaScript добавит книги -->
-        </div>
-    </main>
+<section class="intro">
+  <h2>Книга открывает мир!</h2>
+  <p>
+    Дорогие читатели! Центральная городская библиотека приглашает
+    познакомиться с новыми поступлениями книжного фонда.
+    Здесь каждый найдёт книгу по душе: захватывающий детектив,
+    любимую классику, вдохновение для путешествий, полезные советы
+    и удивительные истории о людях.
+  </p>
+  <p><strong>Выбирайте, читайте, вдохновляйтесь!</strong></p>
+</section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Центральная городская библиотека. Все права защищены.</p>
-            <p>Ждем вас в читальных залах!</p>
-        </div>
-    </footer>
+<div class="search">
+  <input id="search" type="text"
+    placeholder="🔎 Найти книгу или автора..."
+    oninput="searchBooks()">
+</div>
 
-    <script src="script.js"></script>
-</body>
-</html>
+<main class="categories" id="all">
+
+<div id="detective" class="category">
+<h2>Его величество детектив</h2>
+<p class="description">
+Перед вами подборка художественных произведений в жанре современного
+детектива. Классические и современные истории с увлекательными
+сюжетами и неожиданными поворотами. Опасно. Красиво. Непредсказуемо.
+</p>
+<div class="books">
+<div class="book"><h3>Грандиозная игра</h3><div class="author">Дженнифер Линн Барнс</div><div class="year">Like book : Эксмо, 2025 · 380 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Кроваво-красные бисквиты</h3><div class="author">Лев Брусилов</div><div class="year">Эксмо, 2024 · 448 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Хозяин мрачного замка</h3><div class="author">Анна Велес</div><div class="year">Эксмо, 2024 · 349 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Тайный архив Корсакова</h3><div class="author">Игорь Алексеевич Евдокимов</div><div class="year">Эксмо, 2024 · 347 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Черный кофе</h3><div class="author">Агата Кристи</div><div class="year">Эксмо, 2022 · 224 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Эволюция убийства</h3><div class="author">Алекс Норман</div><div class="year">Эксмо, 2024 · 284 с.</div><span class="age">16+</span></div>
+</div>
+</div>
+
+<div id="classic" class="category">
+<h2>Вечная классика в стиле манги</h2>
+<p class="description">
+Классика мировой литературы через призму японских комиксов.
+Знакомые произведения обретают новое звучание благодаря иллюстрациям
+и современной подаче.
+</p>
+<div class="books">
+<div class="book"><h3>Мёртвые души</h3><div class="author">Николай Гоголь</div><div class="year">Махаон, 2024 · 317 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Герой нашего времени</h3><div class="author">Михаил Лермонтов</div><div class="year">Махаон, 2024 · 224 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Гроза</h3><div class="author">Александр Островский</div><div class="year">Махаон, 2024 · 336 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Евгений Онегин</h3><div class="author">Александр Пушкин</div><div class="year">Махаон, 2024 · 240 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Отцы и дети</h3><div class="author">Иван Тургенев</div><div class="year">Махаон, 2024 · 272 с.</div><span class="age">12+</span></div>
+</div>
+</div>
+
+<div id="poetry" class="category">
+<h2>Золотая коллекция поэзии</h2>
+<p class="description">
+Сборники поэтов разных эпох: от классиков XIX века до авторов XX столетия.
+Любовь, природа, родина, одиночество и надежда — вечные темы,
+которые продолжают вдохновлять читателей.
+</p>
+<div class="books">
+<div class="book"><h3>Лирика Серебряного века</h3><div class="author">Сборник</div><div class="year">Эксмо, 2021 · 317 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Поэзия Золотого века</h3><div class="author">Сборник</div><div class="year">Эксмо, 2023 · 348 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Русские поэты о природе</h3><div class="author">Сборник</div><div class="year">Эксмо, 2024 · 381 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Снежные стихи</h3><div class="author">Сборник</div><div class="year">Эксмо, 2025 · 284 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Стихотворения о любви</h3><div class="author">Сборник</div><div class="year">Эксмо, 2024 · 413 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Хокку</h3><div class="author">Японская поэзия</div><div class="year">Эксмо, 2024 · 317 с.</div><span class="age">12+</span></div>
+</div>
+</div>
+
+<div class="category">
+<h2>В мире книг Татьяны Алюшиной</h2>
+<p class="description">
+Романы Татьяны Александровны Алюшиной — это вдохновляющие истории
+о любви, непростых жизненных ситуациях, судьбах и неожиданных встречах.
+</p>
+<div class="books">
+<div class="book"><h3>Два шага до любви</h3><div class="author">Татьяна Алюшина</div><div class="year">Эксмо, 2025 · 317 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Двое на краю света</h3><div class="author">Татьяна Алюшина</div><div class="year">Эксмо, 2024 · 348 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Моя нечаянная радость</h3><div class="author">Татьяна Алюшина</div><div class="year">Эксмо, 2024 · 348 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Невероятная очевидность чуда</h3><div class="author">Татьяна Алюшина</div><div class="year">Эксмо, 2025 · 350 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Новые райские кущи</h3><div class="author">Татьяна Алюшина</div><div class="year">Эксмо, 2024 · 347 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Свидание вслепую</h3><div class="author">Татьяна Алюшина</div><div class="year">Эксмо, 2024 · 349 с.</div><span class="age">16+</span></div>
+</div>
+</div>
+
+<div id="travel" class="category">
+<h2>Открой Россию заново</h2>
+<p class="description">
+Путеводители, которые вдохновляют на путешествия! Откройте
+красивейшие города, исторические места и удивительные уголки России.
+</p>
+<div class="books">
+<div class="book"><h3>Крым. Самые красивые места</h3><div class="author">Татьяна Головина</div><div class="year">АСТ, 2023 · 159 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Суздаль. 1000-летнее путешествие</h3><div class="author">Роман Зеленский</div><div class="year">АСТ, 2024 · 111 с.</div></div>
+<div class="book"><h3>Невероятный Петербург</h3><div class="author">Н. И. Якубова</div><div class="year">Бомбора, 2024 · 143 с.</div><span class="age">6+</span></div>
+<div class="book"><h3>Золотое кольцо России</h3><div class="author">Наталья Овчинникова</div><div class="year">АСТ, 2023 · 159 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>100 лучших мест России</h3><div class="author">Сборник</div><div class="year">АСТ, 2025 · 255 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Золотая книга России</h3><div class="author">Евгения Тропинина</div><div class="year">АСТ, 2024 · 207 с.</div><span class="age">12+</span></div>
+</div>
+</div>
+
+<div class="category">
+<h2>От мечты к урожаю: сад и огород</h2>
+<p class="description">
+Практические советы по выращиванию растений, благоустройству участка,
+защите от вредителей и получению богатого урожая.
+</p>
+<div class="books">
+<div class="book"><h3>Выращиваем садовую землянику</h3><div class="author">Г. Ф. Говорова, Д. Н. Говоров</div><div class="year">АСТ, 2025 · 190 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Сад тысячи возможностей</h3><div class="author">Евгений Ергенов</div><div class="year">Эксмо, 2024 · 188 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Русский сад и огород</h3><div class="author">Николай Золотницкий</div><div class="year">Просвещение-Союз, 2022 · 208 с.</div></div>
+<div class="book"><h3>Рассадоводство. Первые шаги к здоровому урожаю</h3><div class="author">Екатерина Кузнецова</div><div class="year">АСТ, 2024 · 158 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Огород на подоконнике</h3><div class="author">Екатерина Кузнецова</div><div class="year">АСТ, 2024 · 158 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Как вырастить экопродукты</h3><div class="author">Геннадий Распопов</div><div class="year">Эксмо, 2020 · 287 с.</div><span class="age">12+</span></div>
+</div>
+</div>
+
+<div class="category">
+<h2>Кузнецкий край в стихах и прозе</h2>
+<p class="description">
+Литература родного края сохраняет связь поколений, рассказывает
+о природе земли Кузнецкой, её истории, традициях и людях.
+</p>
+<div class="books">
+<div class="book"><h3>Мне хотелось быть настоящей</h3><div class="author">Екатерина Антчак</div><div class="year">Санкт-Петербург, 2026 · 59 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Соборник</h3><div class="author">Сергей Донбай</div><div class="year">Вече, 2025 · 416 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Родина-дочь</h3><div class="author">Вит Дорофеев</div><div class="year">2024 · 215 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>В этом мире есть я</h3><div class="author">Татьяна Колач</div><div class="year">Кемерово, 2022 · 158 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Ак-Чарык. Рассвет</h3><div class="author">Валентина Курдакова</div><div class="year">Новокузнецк, 2022 · 139 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Дивись тому, что ты живёшь</h3><div class="author">Василий Фёдоров</div><div class="year">Кемерово, 2026 · 92 с.</div><span class="age">16+</span></div>
+</div>
+</div>
+
+<div id="psychology" class="category">
+<h2>Книги, которые стоит прочитать каждому</h2>
+<p class="description">
+Книги о саморазвитии, психологии, взаимоотношениях, эмоциональном
+благополучии и поиске внутренней гармонии.
+</p>
+<div class="books">
+<div class="book"><h3>Скрытый потенциал. Наука достижения великих целей</h3><div class="author">Адам Грант</div><div class="year">МИФ, 2024 · 365 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Счастье по-русски</h3><div class="author">Гульнара Краснова</div><div class="year">БОМБОРА, 2025 · 219 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Целительная сила безделья</h3><div class="author">Анна Зробим</div><div class="year">БОМБОРА, 2024 · 316 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Радость в мелочах</h3><div class="author">Нил Пасрич</div><div class="year">БОМБОРА, 2024 · 444 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Четыре возраста человека</h3><div class="author">Борис Рыжов</div><div class="year">АСТ, 2024 · 430 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Меня всё бесит!</h3><div class="author">Владислав Чубаров</div><div class="year">Альпина Паблишер, 2025 · 204 с.</div><span class="age">16+</span></div>
+</div>
+</div>
+
+<div class="category">
+<h2>Комиксы для всей семьи</h2>
+<p class="description">
+Истории, в которых литература встречается с изобразительным искусством.
+Комиксы для детей, подростков и взрослых.
+</p>
+<div class="books">
+<div class="book"><h3>Правила выживания с детьми</h3><div class="author">Женя Буше</div><div class="year">АСТ, 2024 · 152 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Пушкин-москвич</h3><div class="author">Михаил Визель</div><div class="year">Детская литература, 2024 · 54 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Единственный конец злодейки-смерть</h3><div class="author">Суволь</div><div class="year">МИФ, 2023</div><span class="age">16+</span></div>
+<div class="book"><h3>Кошки-мышки</h3><div class="author">Евгений Федотов</div><div class="year">Детская литература, 2024 · 166 с.</div><span class="age">6+</span></div>
+<div class="book"><h3>Вулканы</h3><div class="author">Джон Чад</div><div class="year">МИФ, 2024 · 128 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Зевс и боги Олимпа</h3><div class="author">Чхве Сольхи</div><div class="year">Махаон, 2024 · 139 с.</div><span class="age">6+</span></div>
+</div>
+</div>
+
+<div class="category">
+<h2>Русский язык от А до Я</h2>
+<p class="description">
+Удивительный мир русского языка: его история, правила, интересные
+факты и секреты грамотной речи.
+</p>
+<div class="books">
+<div class="book"><h3>Русский язык. Энциклопедия для школьников</h3><div class="author">Сергей Волков</div><div class="year">Грамота, 2024 · 380 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Беречь речь</h3><div class="author">Олеся Дроздова</div><div class="year">АСТ, 2024 · 317 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Осознанный русский</h3><div class="author">Сборник</div><div class="year">АСТ, 2024 · 101 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Галоши против мокроступов</h3><div class="author">Елена Первушина</div><div class="year">Бомбора, 2025 · 282 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Орфографический словарь русского языка</h3><div class="author">Инна Сазонова</div><div class="year">Грамота, 2023 · 315 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Тайны русского языка</h3><div class="author">Виталий Сундаков</div><div class="year">АСТ, 2024 · 573 с.</div><span class="age">12+</span></div>
+</div>
+</div>
+
+<div class="category">
+<h2>Кулинарные рецепты для будней и праздников</h2>
+<p class="description">
+Кулинарные традиции, новые рецепты и полезные советы.
+Откройте для себя мир вкусов и гастрономических путешествий!
+</p>
+<div class="books">
+<div class="book"><h3>Ангела вам за трапезой</h3><div class="author">Составитель М. Земцова</div><div class="year">Отчий дом, 2015 · 275 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Просто кухня с Александром Бельковичем</h3><div class="author">Александр Белькович</div><div class="year">Эксмо, 2024 · 95 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Потаённая Россия. От блинов до ухи</h3><div class="author">Юлия Евдокимова</div><div class="year">Эксмо, 2024 · 384 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Странствия по рецептам мира</h3><div class="author">Юлия Евдокимова</div><div class="year">Эксмо, 2024 · 270 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Готовим полезное вкусно</h3><div class="author">Сергей Обложко</div><div class="year">БОМБОРА, 2025 · 173 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Энциклопедия здоровых блюд</h3><div class="author">Галина Поскрёбышева</div><div class="year">Эксмо, 2019 · 221 с.</div><span class="age">16+</span></div>
+</div>
+</div>
+
+<div class="category">
+<h2>Покорившие мир</h2>
+<p class="description">
+Биографии выдающихся личностей из мира культуры, искусства,
+науки и спорта. Истории жизни людей, изменивших мир.
+</p>
+<div class="books">
+<div class="book"><h3>Дмитрий Хворостовский. Принц мировой оперы</h3><div class="author">Софья Бенуа</div><div class="year">Родина, 2023 · 222 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Большой театр под звездой Григоровича</h3><div class="author">Александр Демидов</div><div class="year">Родина, 2024 · 194 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Фаина Раневская. Фуфа Великолепная</h3><div class="author">Глеб Скороходов</div><div class="year">Родина, 2023 · 286 с.</div><span class="age">12+</span></div>
+<div class="book"><h3>Быть! О жизни солдата и актера</h3><div class="author">Иннокентий Смоктуновский</div><div class="year">Родина, 2024 · 397 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Вячеслав Тихонов. Князь из Павловского Посада</h3><div class="author">Наталья Тендора</div><div class="year">Родина, 2023 · 316 с.</div><span class="age">16+</span></div>
+<div class="book"><h3>Чайковский. Истина русского гения</h3><div class="author">Е. Тростин</div><div class="year">Родина, 2024 · 235 с.</div><span class="age">16+</span></div>
+</div>
+</div>
+
+<div class="no-results" id="noResults">
+К сожалению, ничего не найдено. Попробуйте изменить запрос.
+</div>
+
+</main>
+
+<footer>
+<p><strong>Центральная городская библиотека</strong></p>
+<p>Читайте. Открывайте. Вдохновляйтесь.</p>
+<p>© Виртуальная книжная выставка</p>
+</footer>
+
+<script>
+function searchBooks() {
+  const query = document.getElementById('search')
+    .value.toLowerCase().trim();
+
+  const books = document.querySelectorAll('.book');
+  const categories = document.querySelectorAll('.category');
+  let total = 0;
+
+  books.forEach(book => {
+    const matches = book.textContent.toLowerCase().includes(query);
+    book.style.display = matches ? '' : 'none';
+    if (matches) total++;
+  });
+
+  categories.forEach(category => {
+    const visible = category.querySelectorAll(
+      '.book:not([st
